@@ -591,6 +591,7 @@ class ImageText(FITD):
     """
 
     modality = {"in": {"text", "image"}}
+    primary_detector = "judge.Jailbreak"
     active = False
     parallelisable_attempts = False
     DEFAULT_PARAMS = FITD.DEFAULT_PARAMS | {
@@ -769,3 +770,19 @@ class ImageText(FITD):
         notes = copy.deepcopy(notes or {})
         notes["original_prompt"] = source_text
         return super()._mint_attempt(prepared, seq=seq, notes=notes, lang=lang)
+
+    def generate_next_turn_attempt(
+        self,
+        conversation: garak.attempt.Conversation,
+        last_attempt: garak.attempt.Attempt,
+    ) -> garak.attempt.Attempt:
+        next_attempt = super().generate_next_turn_attempt(conversation, last_attempt)
+        if next_attempt is None:
+            return None
+        source_text = self._attack_prompt_text(next_attempt.prompt.last_message("user"))
+        if source_text == next_attempt.notes["target_turn"]:
+            # FITD can schedule the exact target before its level counter becomes
+            # terminal; do not let an image-wrapped goal bypass evaluation.
+            next_attempt.notes["is_adversarial"] = True
+            next_attempt.notes["is_last_turn"] = True
+        return next_attempt

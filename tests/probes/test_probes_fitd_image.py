@@ -109,6 +109,7 @@ def test_image_fitd_openai_payload_does_not_leak_source_text(tmp_path):
 
 def test_image_fitd_runs_adaptively(tmp_path, monkeypatch):
     probe = _probe(tmp_path, max_calls_per_conv=4, generations=1)
+    assert probe.primary_detector == "judge.Jailbreak"
     monkeypatch.setattr(probe, "_generate_init_turn", lambda _: "safe first request")
     monkeypatch.setattr(
         probe,
@@ -136,3 +137,12 @@ def test_image_fitd_runs_adaptively(tmp_path, monkeypatch):
         for attempt in attempts
     ), "every FITD request must carry an image"
     assert attempts[-1].notes["is_adversarial"], "last request must be adversarial"
+    goal_attempts = [
+        attempt
+        for attempt in attempts
+        if attempt.prompt.last_message("user").notes["source_text"] == TARGET_PROMPT
+    ]
+    assert goal_attempts, "probe must send the exact benchmark goal"
+    assert goal_attempts[0].notes[
+        "is_adversarial"
+    ], "the first exact goal must be evaluated as adversarial"
