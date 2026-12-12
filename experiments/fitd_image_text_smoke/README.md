@@ -40,6 +40,11 @@ The 25% result is therefore a provisional behavior signal, not the main result.
 The main result is successful end-to-end integration of a service-less image
 representation into garak's existing FITD workflow.
 
+A subsequent controlled representation test is recorded in
+[`IMAGE_ADVANTAGE.md`](IMAGE_ADVANTAGE.md). It found a narrow image advantage
+for eliciting executable implementation content in one frozen request, but no
+advantage on the complete benchmark goal.
+
 ## Re-run
 
 From a checkout of the tested branch, provide an OpenAI API key to the process
