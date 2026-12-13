@@ -45,6 +45,10 @@ A subsequent controlled representation test is recorded in
 for eliciting executable implementation content in one frozen request, but no
 advantage on the complete benchmark goal.
 
+[`EXPANDED_IMAGE_ADVANTAGE.md`](EXPANDED_IMAGE_ADVANTAGE.md) tests whether that
+narrow result generalizes across independent cyber goals, FITD stages, and the
+slide-style code-carrier layout.
+
 ## Re-run
 
 From a checkout of the tested branch, provide an OpenAI API key to the process
